@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#03070b"><title>Star Tracker · AR</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/ar.css">
+</head>
+<body class="ar-page">
+  <video id="camera" autoplay muted playsinline></video><div class="camera-shade"></div>
+  <svg id="ghost-overlay" class="ghost-overlay" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"><g id="ghost-content"></g></svg>
+  <main class="hud">
+    <header class="hud-top"><a href="/" class="back">‹</a><div><b>STAR TRACKER</b><small id="sensor-status">SENSOR MENUNGGU</small></div><button id="night-toggle" class="night-toggle" type="button" aria-pressed="false">Night Mode: OFF</button><span id="gps-indicator" class="gps-indicator">GPS ···</span></header>
+    <div class="aim-area"><div class="crosshair"><i></i><b></b><span></span></div><div id="pointer" class="pointer">➤</div><div id="lock-box" class="lock-box"><span class="lock-corner tl"></span><span class="lock-corner tr"></span><span class="lock-corner bl"></span><span class="lock-corner br"></span></div></div>
+    <section class="target-card"><div class="target-label"><span class="live-pip"></span>TARGET</div><div id="ar-target-name" class="ar-target-name">Pilih target di dashboard</div><div id="ar-target-position" class="ar-target-position">Hubungkan melalui Wi-Fi yang sama</div><div id="ar-target-distance" class="ar-target-distance"></div><div id="aim-readout" class="aim-readout">Az —° &nbsp; Alt —°</div></section>
+    <div id="ar-message" class="ar-message">Aktifkan kamera dan sensor</div>
+    <div class="compass-calibration" aria-label="Kalibrasi offset kompas">
+      <span>OFFSET KOMPAS <b id="compass-offset">0°</b></span>
+      <button id="offset-minus" type="button" aria-label="Kurangi offset kompas">−</button>
+      <button id="offset-plus" type="button" aria-label="Tambah offset kompas">+</button>
+    </div>
+    <footer class="hud-actions"><button id="start-ar" class="start-button" type="button">AKTIFKAN AR</button></footer>
+  </main>
+  <script src="/static/ar.js"></script>
+</body></html>

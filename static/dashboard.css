@@ -1,0 +1,198 @@
+.topbar-actions,
+.list-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.night-toggle,
+.city-filter {
+  border: 1px solid #b9c8e12b;
+  border-radius: 5px;
+  background: #0c1322cc;
+  color: #c5d1e7;
+  font: 10px "DM Mono", monospace;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+}
+
+.night-toggle {
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+
+.night-toggle[aria-pressed="true"] {
+  border-color: #ff2a2a77;
+  color: #ff5757;
+}
+
+.sky-condition {
+  margin-top: 18px;
+  display: inline-block;
+  border: 1px solid #859bc72b;
+  border-radius: 4px;
+  padding: 7px 9px;
+  color: #becdf0;
+  background: #111a2abb;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: 0.6px;
+}
+
+.sky-condition[data-state="siang"] { color: #e6c789; }
+.sky-condition[data-state="senja"] { color: #e2a3a0; }
+.sky-condition[data-state="malam"] { color: #93ddb8; }
+
+.list-tools {
+  align-items: stretch;
+}
+
+.city-filter {
+  min-width: 168px;
+  padding: 7px 10px;
+  text-align: left;
+}
+
+.city-filter .toggle-state {
+  float: right;
+  color: #8b98b0;
+}
+
+.city-filter small {
+  display: block;
+  margin-top: 4px;
+  color: #74829d;
+  font: 8px "DM Mono", monospace;
+}
+
+.city-filter[aria-pressed="true"] {
+  border-color: #8ee7bb77;
+  color: #a5f0c9;
+  background: #112319;
+}
+
+.brightness-badge {
+  flex: 0 0 auto;
+  margin: 0 14px;
+  padding: 4px 6px;
+  border: 1px solid #a5b3ce22;
+  border-radius: 4px;
+  color: #8997b0;
+  font: 8px "DM Mono", monospace;
+  white-space: nowrap;
+}
+
+.brightness-badge.bright { color: #f5d18b; border-color: #f5d18b44; }
+.brightness-badge.medium { color: #b9d8c6; border-color: #b9d8c644; }
+.brightness-badge.dim { color: #8997b0; }
+.brightness-badge.pattern { color: #a8baff; border-color: #a8baff44; }
+.brightness-badge.satellite { color: #8fe5e3; border-color: #58c9c866; background: #102323; }
+
+.dashboard-page.night-mode {
+  --bg: #090202;
+  --panel: #160505;
+  --line: #6d14142e;
+  --text: #ef7777;
+  --muted: #a34444;
+  --blue: #ff2a2a;
+  --green: #ff3838;
+  background: radial-gradient(ellipse at 75% 15%, #260505 0, transparent 35%), #090202;
+  color: #ef7777;
+}
+
+.dashboard-page.night-mode .topbar { border-color: #64141455; }
+.dashboard-page.night-mode .brand,
+.dashboard-page.night-mode .brand-mark,
+.dashboard-page.night-mode .eyebrow,
+.dashboard-page.night-mode .connection,
+.dashboard-page.night-mode .panel-heading h2,
+.dashboard-page.night-mode .list-heading h2,
+.dashboard-page.night-mode .object-name b,
+.dashboard-page.night-mode .target-detail { color: #d34b4b; }
+.dashboard-page.night-mode .lead,
+.dashboard-page.night-mode .muted,
+.dashboard-page.night-mode footer,
+.dashboard-page.night-mode .city-filter small,
+.dashboard-page.night-mode .search span { color: #783030; }
+.dashboard-page.night-mode .hero-orbit { border-color: #7a161633; box-shadow: 0 0 0 33px #7a16160d, 0 0 0 66px #7a161608; }
+.dashboard-page.night-mode .hero-orbit::before,
+.dashboard-page.night-mode .hero-orbit::after { border-color: #7a161622; }
+.dashboard-page.night-mode .hero-orbit span,
+.dashboard-page.night-mode .hero-orbit b,
+.dashboard-page.night-mode .hero-orbit i { color: #a92626; text-shadow: 0 0 18px #a9262644; }
+.dashboard-page.night-mode .control-panel,
+.dashboard-page.night-mode .object-row,
+.dashboard-page.night-mode .search,
+.dashboard-page.night-mode .notice,
+.dashboard-page.night-mode .empty,
+.dashboard-page.night-mode .city-filter,
+.dashboard-page.night-mode .night-toggle,
+.dashboard-page.night-mode .sky-condition { background-color: #120303; border-color: #65131355; color: #c24848; }
+.dashboard-page.night-mode .object-row:hover,
+.dashboard-page.night-mode .object-row.active { background: #210707; }
+.dashboard-page.night-mode .object-icon { color: #ff4545; background: #310b0b; }
+.dashboard-page.night-mode .object-icon.planet,
+.dashboard-page.night-mode .object-icon.constellation,
+.dashboard-page.night-mode .object-coord b,
+.dashboard-page.night-mode .object-coord small,
+.dashboard-page.night-mode .object-name small,
+.dashboard-page.night-mode .count,
+.dashboard-page.night-mode .search input,
+.dashboard-page.night-mode .ar-link,
+.dashboard-page.night-mode .row-arrow { color: #e35252; }
+.dashboard-page.night-mode .brightness-badge { border-color: #7a222244; color: #a94a4a; }
+.dashboard-page.night-mode .brightness-badge.bright { color: #ff4a4a; border-color: #ff2a2a66; }
+.dashboard-page.night-mode .brightness-badge.medium { color: #d34b4b; border-color: #a92d2d66; }
+.dashboard-page.night-mode .brightness-badge.satellite { color: #ff4545; border-color: #ff2a2a66; background: #210707; }
+.dashboard-page.night-mode .connection i.online { background: #ff2a2a; box-shadow: 0 0 8px #ff2a2a66; }
+.dashboard-page.night-mode .quiet-button { border-color: #65131355; color: #a34444; }
+
+.ar-page.night-mode .camera-shade {
+  background: linear-gradient(180deg, #1a0000a8, #18000018 30%, #18000018 58%, #1a0000b8);
+}
+.ar-page.night-mode .hud-top,
+.ar-page.night-mode .hud-top small,
+.ar-page.night-mode .gps-indicator,
+.ar-page.night-mode .back,
+.ar-page.night-mode .target-label,
+.ar-page.night-mode .ar-target-name,
+.ar-page.night-mode .ar-target-position,
+.ar-page.night-mode .aim-readout,
+.ar-page.night-mode .ar-message,
+.ar-page.night-mode .compass-calibration { color: #d34b4b; }
+.ar-page.night-mode .gps-indicator,
+.ar-page.night-mode .back,
+.ar-page.night-mode .target-card,
+.ar-page.night-mode .compass-calibration,
+.ar-page.night-mode .compass-calibration button,
+.ar-page.night-mode .recenter-button { background-color: #140303dd; border-color: #77171766; }
+.ar-page.night-mode .live-pip { background: #ff2a2a; box-shadow: 0 0 7px #ff2a2a66; }
+.ar-page.night-mode .crosshair { border-color: #ff2a2a; box-shadow: 0 0 0 8px #ff2a2a12; }
+.ar-page.night-mode .crosshair i,
+.ar-page.night-mode .crosshair b,
+.ar-page.night-mode .crosshair span { background: #ff2a2a; }
+.ar-page.night-mode .pointer { color: #ff2a2a; text-shadow: 0 0 10px #ff2a2a77; }
+.ar-page.night-mode .lock-corner { border-color: #ff2a2a; filter: drop-shadow(0 0 3px #ff2a2a); }
+.ar-page.night-mode .aim-readout,
+.ar-page.night-mode .compass-calibration b { color: #ff3838; }
+.ar-page.night-mode .ghost-overlay { color: #ff2a2a; filter: drop-shadow(0 0 4px #ff2a2a); }
+.ar-page.night-mode .ghost-overlay.locked { color: #ff3b3b; filter: drop-shadow(0 0 7px #ff2a2a) drop-shadow(0 0 12px #990000); }
+.ar-page.night-mode .ghost-star,
+.ar-page.night-mode .ghost-planet,
+.ar-page.night-mode .ghost-star-icon { fill: #990000; stroke: #ff2a2a; }
+.ar-page.night-mode .ghost-star-core { fill: #ff7777; }
+.ar-page.night-mode .start-button { background: #4a0909; color: #ff7777; }
+.ar-page.night-mode .night-toggle { border-color: #ff2a2a66; background: #140303dd; color: #ff4a4a; }
+
+@media (max-width: 760px) {
+  .list-tools { flex-direction: column; width: min(100%, 320px); }
+  .list-tools .search { width: 100%; }
+  .brightness-badge { margin: 0 7px; }
+}
+
+@media (max-width: 520px) {
+  .topbar-actions { gap: 7px; }
+  .connection { font-size: 8px; }
+  .night-toggle { padding: 7px 6px; font-size: 8px; }
+  .brightness-badge { max-width: 74px; margin: 0 5px; white-space: normal; text-align: center; line-height: 1.15; font-size: 7px; }
+  .ar-page .night-toggle { padding: 6px; }
+}

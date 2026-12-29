@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d1b"><title>Star Tracker · Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body class="dashboard-page">
+  <main class="dashboard-shell">
+    <header class="topbar"><a class="brand" href="/"><span class="brand-mark">✦</span> STAR TRACKER <span class="brand-sub">AR CONTROL</span></a><div class="topbar-actions"><button id="night-toggle" class="night-toggle" type="button" aria-pressed="false">Night Mode: OFF</button><span class="connection"><i id="status-dot"></i><span id="connection-text">Menghubungkan…</span></span></div></header>
+    <section class="hero"><div><p class="eyebrow">LIVE SKY · <span id="updated-at">MENUNGGU LOKASI</span></p><h1>Jelajahi langit<br><em>malam ini.</em></h1><p class="lead">Pilih objek yang terlihat untuk mengarahkan HUD kamera di perangkat Android.</p><div id="sky-condition" class="sky-condition">STATUS LANGIT · MENUNGGU LOKASI</div></div><div class="hero-orbit" aria-hidden="true"><span>✦</span><b>✧</b><i>·</i></div></section>
+    <section class="control-panel"><div class="panel-heading"><div><p class="eyebrow">TARGET AKTIF</p><h2 id="selected-name">Belum dipilih</h2></div><button id="clear-target" class="quiet-button" type="button">Lepas target</button></div><p id="target-detail" class="muted">Pilih bintang, planet, atau rasi di daftar.</p><a class="ar-link" href="/ar">Buka kamera AR <span>↗</span></a></section>
+    <section class="objects-section"><div class="list-heading"><div><p class="eyebrow">KATALOG LANGIT</p><h2>Objek terlihat <span id="object-count" class="count">—</span></h2></div><div class="list-tools"><button id="city-filter" class="city-filter" type="button" aria-pressed="false">Filter Langit Kota <span class="toggle-state">OFF</span><small>Objek terang · Alt ≥ 10°</small></button><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Cari bintang, planet…" autocomplete="off"></label></div></div>
+      <div id="location-notice" class="notice">Izinkan akses lokasi agar posisi objek dapat dihitung secara akurat.</div><div id="object-list" class="object-list"></div>
+    </section>
+    <footer>Posisi topocentric dihitung real time · Astropy · Objek di bawah horizon disembunyikan</footer>
+  </main>
+  <script src="/static/dashboard.js"></script>
+</body></html>
