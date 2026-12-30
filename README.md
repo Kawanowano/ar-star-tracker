@@ -1,40 +1,43 @@
-# Star Tracker AR
+# 🔭 Zero-Hardware AR Star Tracker (Push-To Celestial Finder)
 
-Aplikasi web untuk melihat bintang terang, planet, dan empat rasi utama, memilih target dari laptop, lalu mengarahkannya dari HUD kamera ponsel. Backend menghitung koordinat horizontal topocentric dengan Astropy dan mengirim daftar objek di atas horizon melalui WebSocket.
+![Python](https://shields.io)
+![Sensor Fusion](https://shields.io)
+![Augmented Reality](https://shields.io)
+![Zero Hardware](https://shields.io)
 
-## Menjalankan backend
+---
 
-Gunakan Python 3.10 atau lebih baru. Dari direktori proyek:
+## 🇮🇩 Bahasa Indonesia
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-```
+### 📖 Deskripsi Proyek
+**Zero-Hardware AR Star Tracker** adalah sistem pelacak objek langit (*Push-To Digital Setting Circles*) berbasis perangkat lunak dan **Augmented Reality (AR)** yang dirancang tanpa membeli motor *stepper*, dudukan ekuatorial bermotor, maupun mikrokontroler tambahan.
 
-Buka dashboard di `http://127.0.0.1:8000/`. Endpoint kamera AR tersedia di `/ar`.
+Proyek ini mengubah **laptop Linux** menjadi stasiun pengendali koordinat langit dan **smartphone Android** menjadi jendela bidik kamera (*optical finder*) pintar yang memandu arah tangan pengguna menuju target bintang, planet, atau objek *deep-sky* secara *real-time*.
 
-## Menghubungkan ponsel Android lewat USB
+---
 
-Aktifkan USB debugging, sambungkan perangkat, lalu jalankan:
+### ⚙️ Cara Kerja & Fitur Utama
+1. **Control Station (Laptop Linux):**
+   * Menghitung koordinat horizontal langit (**Azimuth & Altitude**) dari suatu objek target berdasarkan posisi geografis pengamat dan waktu saat ini.
+   * Mengirimkan data target secara waktu nyata ke smartphone melalui jalur komunikasi lokal USB (`adb reverse`).
+2. **AR Camera Finder & Sensor Fusion (Smartphone Android):**
+   * Membaca orientasi kemiringan dan arah kompas smartphone menggunakan sensor bawaan (**Giroskop, Akselerometer, dan Magnetometer**).
+   * Menampilkan tampilan kamera langsung lengkap dengan **panah penunjuk arah**, nilai **Azimuth & Altitude**, nama objek target, serta fitur **Ghost Overlay** (bayangan visual objek langit di layar) sehingga pengguna dapat menyelaraskan posisi objek dengan mudah tanpa mencari dalam gelap.
 
-```bash
-adb reverse tcp:8000 tcp:8000
-```
+---
 
-Jika server dijalankan dengan `start-star`, buka `http://localhost:8000/ar` di Chrome Android. `localhost` dianggap secure context oleh browser sehingga kamera dan sensor dapat digunakan tanpa sertifikat HTTPS. Tekan **AKTIFKAN AR**, izinkan kamera, lokasi, dan sensor gerak/kompas. Buka dashboard di laptop melalui alamat server yang sama, izinkan lokasi, lalu pilih objek. Laptop dan ponsel perlu mengakses instance backend yang sama; jika laptop tidak berada di mesin server, buka dashboard memakai alamat LAN mesin server (port 8000).
+### ✅ Kelebihan & ⚠️ Keterbatasan
+* **Kelebihan:** Biaya nol rupiah untuk perangkat keras tambahan; antarmuka AR intuitif (*Ghost Overlay*) yang mengatasi masalah *star-hopping* manual; koneksi USB berlatensi rendah tanpa butuh internet di lapangan.
+* **Keterbatasan:** Akurasi penunjukan arah bergantung pada kalibrasi magnetometer/kompas internal smartphone yang rentan terhadap gangguan medan magnet di sekitar.
 
-## Cara kerja
+---
+---
 
-- WebSocket `/ws` menerima pembaruan lokasi dan pilihan target, serta mengirim daftar langit dan target aktif.
-- Astropy mengubah koordinat katalog J2000 dan ephemeris planet bawaan ke Azimuth/Altitude berdasarkan waktu UTC dan GPS. Bintang dan planet dengan Altitude ≤ 0° tidak dikirim. Posisi dihitung ulang tiap detik.
-- Katalog memuat 50 bintang terang, Mercury sampai Saturn, serta garis sederhana Orion, Crux, Scorpius, dan Ursa Major.
-- HUD memakai kompas dan kemiringan perangkat sebagai arah kamera perkiraan. Panah muncul saat target di luar area pandang; empat sudut hijau menyala saat selisih azimuth dan altitude masing-masing maksimal 5°.
-- Ghost overlay memproyeksikan ikon target atau garis dan titik rasi ke bidang kamera memakai koordinat horizontal langsung dari katalog RA/Dec. Proyeksi memakai FOV horizontal default 52° karena browser mobile tidak menyediakan FOV lensa aktif; FOV vertikal mengikuti rasio layar.
-- Arah kamera AR dihitung dari quaternion `alpha/beta/gamma` dan koreksi orientasi layar, lalu dipetakan ke ruang ENU. Stream `deviceorientationabsolute` diprioritaskan; sensor relatif dan kompas WebKit menjadi fallback. Offset kompas manual dapat digeser ±30° dari HUD.
-- Night Mode memakai palet merah pada dashboard dan HUD AR, dengan preferensi tersimpan per browser. Filter Langit Kota membatasi daftar ke magnitudo ≤ 3.5 dan altitude ≥ 10°. Magnitudo bintang berasal dari katalog; magnitudo planet adalah estimasi fase dan jarak. Status langit memakai Altitude Matahari: Siang di atas 0°, Senja dari −18° sampai 0°, dan Malam di bawah −18°.
-- ISS, Tiangong, dan Hubble dilacak dari TLE CelesTrak `stations`/`visual`; backend menyimpan `tle_cache.json` dan mencoba refresh saat data berumur lebih dari enam jam. Target satelit mengirim posisi dan range tiap detik beserta lintasan 30 detik ke depan. Cache TLE bawaan dan propagator Kepler/J2 menjaga fallback offline bila SGP4 belum tersedia.
-- `/api/objects` mengembalikan katalog terakhir bersama jarak bintang dalam tahun cahaya dan jarak objek tata surya/satelit dalam kilometer (serta AU untuk Matahari dan planet).
+## 🇬🇧 English Version
 
-Kalibrasi sensor perangkat dapat dilakukan dengan tombol **Kalibrasi** pada halaman AR. Sensor kompas ponsel bisa terpengaruh magnet dan casing, jadi lakukan kalibrasi ulang bila arah tampak bergeser.
+### 📖 Project Overview
+**Zero-Hardware AR Star Tracker** is a software-defined **Push-To celestial tracking system** built using only a Linux laptop, an Android smartphone, and a USB cable—eliminating the high cost of motorized equatorial mounts, stepper motors, and external IMU modules.
+
+### ⚙️ How It Works & Key Features
+* **Laptop Control Station:** Computes target celestial coordinates (**Azimuth & Altitude**) and transmits tracking commands to the smartphone via local USB port forwarding (`adb reverse`).
+* **Smartphone AR Viewfinder:** Uses built-in inertial sensors (**Gyroscope, Accelerometer, Magnetometer**) to overlay directional arrows, live Azimuth/Altitude readouts, target names, and a **Ghost Overlay** directly onto the live camera feed for effortless visual alignment.

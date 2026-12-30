@@ -1,13 +1,5 @@
-# Python
+*.pem
 __pycache__/
-*.py[cod]
-.venv/
-venv/
-
-# Local runtime data
-.tle_cache.json.tmp
-
-# Editors and OS files
-.vscode/
-.idea/
+*.pyc
 .DS_Store
+.env
