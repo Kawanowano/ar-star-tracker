@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -e
-adb disconnect || true
+adb disconnect >/dev/null 2>&1 || true
 adb devices -l
-adb reverse --remove-all || true
-adb reverse tcp:8000 tcp:8000
+adb -d reverse --remove-all >/dev/null 2>&1 || true
+adb -d reverse tcp:8000 tcp:8000
+echo "✅ Mode USB Aktif! Buka http://localhost:8000 di laptop & HP."
 source .venv/bin/activate
 uvicorn app.main:app --host 0.0.0.0 --port 8000
