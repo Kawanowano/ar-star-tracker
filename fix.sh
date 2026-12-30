@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
-adb reverse --remove-all
+adb disconnect || true
+adb kill-server
+adb start-server
+adb devices -l
+adb reverse --remove-all || true
 adb reverse tcp:8000 tcp:8000
-echo "ADB port forwarding tcp:8000 berhasil di-reset!"
+echo "ADB server berhasil di-reset bersih dan port tcp:8000 siap digunakan!"
