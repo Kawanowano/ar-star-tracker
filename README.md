@@ -12,12 +12,12 @@
 ### 📖 Deskripsi Proyek
 **Zero-Hardware AR Star Tracker** adalah sistem pelacak objek langit (*Push-To Digital Setting Circles*) berbasis perangkat lunak dan **Augmented Reality (AR)** yang dirancang tanpa membeli motor *stepper*, dudukan ekuatorial bermotor, maupun mikrokontroler tambahan.
 
-Proyek ini mengubah **laptop Linux** menjadi stasiun pengendali koordinat langit dan **smartphone Android** menjadi jendela bidik kamera (*optical finder*) pintar yang memandu arah tangan pengguna menuju target bintang, planet, atau objek *deep-sky* secara *real-time*.
+Proyek ini mengubah **laptop** menjadi stasiun pengendali koordinat langit dan **smartphone Android** menjadi jendela bidik kamera (*optical finder*) pintar yang memandu arah tangan pengguna menuju target bintang, planet, atau objek *deep-sky* secara *real-time*.
 
 ---
 
 ### ⚙️ Cara Kerja & Fitur Utama
-1. **Control Station (Laptop Linux):**
+1. **Control Station:**
    * Menghitung koordinat horizontal langit (**Azimuth & Altitude**) dari suatu objek target berdasarkan posisi geografis pengamat dan waktu saat ini.
    * Mengirimkan data target secara waktu nyata ke smartphone melalui jalur komunikasi lokal USB (`adb reverse`).
 2. **AR Camera Finder & Sensor Fusion (Smartphone Android):**
