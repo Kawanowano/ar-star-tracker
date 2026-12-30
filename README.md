@@ -9,7 +9,7 @@ Sistem pelacak objek langit (Push-To) berbasis web dan Augmented Reality (AR) me
 - **Universal USB & Wireless Support:** Otomatis mendeteksi berbagai antarmuka jaringan HP (Wi-Fi `wlan` maupun Hotspot `ap`/`swlan`) tanpa konflik port.
 
 ## Persiapan Awal (Laptop & HP)
-1. **Laptop Linux:** Pastikan `python` dan `android-tools` (`adb`) sudah terpasang.
+1. **Laptop / PC:** Pastikan `python` dan `android-tools` (`adb`) sudah terpasang.
    ```bash
    git clone https://github.com
    cd ar-star-tracker
